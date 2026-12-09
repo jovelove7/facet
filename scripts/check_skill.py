@@ -114,52 +114,26 @@ for language, labels in label_sets.items():
         f"diagnosis block ({language})",
     )
 
-held_markers = {
-    "Korean": ["판정:", "달성한 것:", "약속 범위 내 판정:", "별도 고려사항:", "주의:"],
-    "English": [
-        "Verdict:",
-        "Achieved:",
-        "Verdict within the promise's scope:",
-        "Separate consideration:",
-        "Caution:",
-    ],
-}
+if "A promise that held is answered with its verdict as the title" not in contract_text:
+    fail("output contract is missing the held answer shape")
 
-for marker in ("> **판정:", "> **Verdict:"):
-    if marker not in contract_text:
-        fail(f"held-within-scope branch is missing its lead verdict: {marker}")
-
-for language, markers in held_markers.items():
-    assert_order(
-        contract_text,
-        markers,
-        f"held-within-scope branch ({language})",
-    )
-
-held_example_markers = {
-    "Korean": ["> **판정:", "달성한 것:", "약속 범위 내 판정:", "별도 고려사항:", "주의:"],
-    "English": ["> **Verdict:", "Achieved:", "Verdict within the promise's scope:", "Separate consideration:", "Caution:"],
+held_absent = {
+    # The path may come with a held answer. The other four steps may not.
+    "Korean": label_sets["Korean"][1:] + ["> **판정:", "달성한 것:", "약속 범위 내 판정:", "별도 고려사항:", "주의:"],
+    "English": label_sets["English"][1:]
+    + ["> **Verdict:", "Achieved:", "Verdict within the promise's scope:", "Separate consideration:", "Caution:"],
 }
 
 for language, example_text in openai_examples.items():
-    assert_order(
-        example_text,
-        [f"**{label}**" for label in label_sets[language]],
-        f"OpenAI held example ({language})",
-    )
-    assert_order(
-        example_text,
-        held_example_markers[language],
-        f"OpenAI held branch ({language})",
-    )
-    change_label = f"**{label_sets[language][3]}**"
-    in_scope_evidence = example_text.split(change_label, 1)[0]
+    answer = example_text.split("\n---\n", 1)[-1]
+    if not answer.lstrip().startswith("## "):
+        fail(f"OpenAI held example ({language}) does not open with its verdict title")
+    for marker in held_absent[language]:
+        if marker in answer:
+            fail(f"OpenAI held example ({language}) carries {marker!r}, which the held answer does not have")
     adjacent_tokens = ("Codex", "model release", "Model release", "GPT-5.3")
-    if any(token in in_scope_evidence for token in adjacent_tokens):
-        fail(
-            f"OpenAI held example ({language}) imports an adjacent product question "
-            "into the in-scope evidence path"
-        )
+    if any(token in answer for token in adjacent_tokens):
+        fail(f"OpenAI held example ({language}) imports an adjacent product question into the answer")
 
 for marker in ("references/diagnosis.md", "references/capability-to-protection.md", "references/positioning.md"):
     if marker not in skill_text:

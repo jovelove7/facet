@@ -20,7 +20,7 @@ Extract only what the wording states. Do not infer an audience or a category the
 | Shown | Do the first screen and the core feature behave like that kind of product? | Core |
 | Perceived | How do search results and AI systems classify the company? | A Search or GEO audit, never Core |
 
-A gap between the chosen category and how search or AI systems describe the company is never evidence against a Core verdict. Name it as a separate consideration for a Search or GEO audit.
+A gap between the chosen category and how search or AI systems describe the company is never evidence against a Core verdict. It belongs to a Search or GEO audit.
 
 ## Differentiation
 

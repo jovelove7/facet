@@ -35,8 +35,8 @@ For multiple companies, do not rank or synthesize them. Analyze one independentl
 9. Let evidence strength control the verb. Do not display confidence bands.
 10. Keep the default output compact, but never remove the evidence-to-judgment bridge.
 11. Include at least one concrete product moment that a reader can picture. Hide internal labels and calculations, not the observations needed to understand the verdict.
-12. Show the message movement path in every default answer. If the promise holds, show the verified path to the achieved result. If it does not, name the exact connection where alignment first weakens, breaks, or becomes unobservable.
-13. Open the change section with a problem diagnosis only when a material break survives. When the promise holds, open with an equally direct scope-limited verdict. Read `references/diagnosis.md`.
+12. Show the message movement path in every answer for a break or an unknown result, naming the exact connection where alignment first weakens, breaks, or becomes unobservable. When the promise holds, the path is optional and ends at the achieved result.
+13. Open the change section with a problem diagnosis only when a material break survives. When the promise holds, the title carries an equally direct verdict and one or two paragraphs follow it. Read `references/diagnosis.md`.
 14. Name where the problem sits, never what to build. A location is not a prescription. When asked whether a claim can be used in advertising, sales, or a legal context, verify only how far the evidence supports it. Do not approve its use, propose replacement wording, or judge legal defensibility.
 15. When naming a break, use the company's public names for its own functions. Do not assert how its teams relate, and do not name people. What public evidence may support is that two functions move separately in the finished product.
 16. Symptoms are discovery queries, not promise contracts. When a request starts from a symptom, locate the company's strongest current first-party proposition, disclose the selected wording, and audit that. Never elevate the user's description into the company's promise.
@@ -122,7 +122,7 @@ Depth describes structural location, not moral severity:
 - **Edge:** distribution, access, support, localization, or another boundary condition.
 - **Deep:** core product architecture, default behavior, decision mechanism, or outcome mechanism that the promise claims to govern.
 
-If no material divergence survives verification, say the promise holds within the reviewed scope and use the held branch in `references/diagnosis.md`. A promise that holds is a result, not a failed audit. An adjacent observation may appear only as a separate consideration, with no verdict, and never as evidence against the audited promise. If evidence cannot resolve an in-scope edge, use `Unknown`.
+If no material divergence survives verification, say the promise holds within the reviewed scope and use the held branch in `references/diagnosis.md`. A promise that holds is a result, not a failed audit. An adjacent observation stays in the record, with no verdict, and never counts as evidence against the audited promise. If evidence cannot resolve an in-scope edge, use `Unknown`.
 
 ### 6. Attack competing hypotheses
 
@@ -130,7 +130,7 @@ For every material leak, generate at least two plausible explanations. Read `ref
 
 Present one likely cause only when it explains the pattern better than its competitors. Otherwise list the surviving explanations in one compact sentence and state what evidence would separate them.
 
-When the promise holds, do not generate failure hypotheses. Instead, show the two or three verification points that connect the original objective to the observed result.
+When the promise holds, do not generate failure hypotheses. Answer in one or two paragraphs that state the judgment and the observations that make it believable.
 
 ### 7. Run the final verification loop
 
@@ -158,7 +158,7 @@ Before responding, confirm:
 
 Read `references/output-contract.md` and follow it exactly.
 
-Default to the reader-facing contract:
+For a break or an unknown result, default to the reader-facing contract:
 
 1. a plain-language verdict title;
 2. the message movement path;
@@ -167,9 +167,11 @@ Default to the reader-facing contract:
 5. where it changes;
 6. why it may be this way.
 
+When the promise holds, answer with the verdict as the title and one or two paragraphs, as `references/output-contract.md` describes under `When nothing breaks`.
+
 Answer in the language the user wrote in. The order above never changes; the labels are localized. `references/output-contract.md` carries the Korean and English label sets and the rule for other languages.
 
-In the message movement path, show a one-line chain and a compact two-column table covering only the material in-scope connections, normally Marketing → Product → default UX → observed outcome or independent evidence. If the promise holds, end at the achieved result. Otherwise state where alignment changes. Describe relationships between surfaces; do not assign blame to departments or people.
+In the message movement path, show a one-line chain and a compact two-column table covering only the material in-scope connections, normally Marketing → Product → default UX → observed outcome or independent evidence. When a held answer carries the path, it ends at the achieved result. Otherwise state where alignment changes. Describe relationships between surfaces; do not assign blame to departments or people.
 
 Keep evidence links inline. Translate internal analysis into ordinary language. Do not expose internal relationship labels, confidence scores, methodology, generic company summaries, action plans, or a separate sources section by default.
 

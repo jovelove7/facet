@@ -14,7 +14,7 @@ The reader must be able to see, without knowing the rubric:
 4. whether and how the meaning changes;
 5. what evidence supports the result, and why a verified change may exist.
 
-Do not compress these five steps into an unexplained verdict.
+Do not compress these five steps into an unexplained verdict. A promise that held is answered differently: see `When nothing breaks`.
 
 ## Language
 
@@ -128,7 +128,7 @@ Do not add a preamble, methodology, confidence label, recommendation, action pla
 
 ## 메시지 이동 경로
 
-Make this a mandatory orientation block, not a second analysis. Use one short chain followed by a compact two-column table.
+For a break or an unknown result, make this a mandatory orientation block, not a second analysis. A held answer may leave it out. Use one short chain followed by a compact two-column table.
 
 Normally trace only the material surfaces:
 
@@ -162,7 +162,7 @@ Example:
 
 ## Diagnosis
 
-When a material break survives, `어디서 틀어지나` / `Where it changes` opens with a diagnosis, never with description. When the promise holds, it opens with the held verdict below. Read `references/diagnosis.md` for both branches.
+When a material break survives, `어디서 틀어지나` / `Where it changes` opens with a diagnosis, never with description. A promise that held does not use this section. Read `references/diagnosis.md` for both branches.
 
 The rules that govern the shape:
 
@@ -174,9 +174,21 @@ The rules that govern the shape:
 
 ## When nothing breaks
 
-The section keeps its place and changes its shape. Read the branch in `references/diagnosis.md`. Keep the complete message path inside the promise boundary. Do not add an out-of-scope problem to the path or table.
+A promise that held is answered with its verdict as the title and one or two paragraphs under it. Nothing else is required.
 
-The held path ends at the verified achievement:
+```markdown
+## <Company> · <the promise> holds <in the scope it governed>
+
+<The judgment, then the one or two observations that make it believable, with inline sources.>
+```
+
+- The title is the verdict. Do not repeat it as a verdict line, an `Achieved` bullet, or a `holds` bullet.
+- Each paragraph carries an observation and the judgment it supports together. A paragraph of facts with no judgment is not finished.
+- Make each point once. If the answer says the same thing twice, cut one.
+- Carry the boundary with a precise noun, `Mini Apps` instead of `all services`, rather than with a caveat.
+- An unresolved part that is essential to the promise changes the verdict. It is not a footnote to a held one.
+- Adjacent questions stay in the record. Print one only when the reader asked about it.
+- The message path is optional. Use it when several distinct connections need showing, and place it after the paragraphs. A held path ends at the verified achievement:
 
 ```markdown
 **메시지 이동 경로**
@@ -198,35 +210,13 @@ The held path ends at the verified achievement:
 | <IMPLEMENTATION → RESULT> | <WHAT VERIFIES THE ACHIEVEMENT> |
 ```
 
-```markdown
-**어디서 틀어지나**
-> **판정: 검증한 범위에서는 약속이 지켜졌다.**
-
-- **달성한 것:** <...>
-- **약속 범위 내 판정:** 지켜짐
-- **별도 고려사항:** <...>
-- **주의:** <...>을 이 약속의 실패 증거로 사용하지 않는다
-```
-
-```markdown
-**Where it changes**
-> **Verdict: the promise holds inside the scope this wording governed.**
-
-- **Achieved:** <...>
-- **Verdict within the promise's scope:** holds
-- **Separate consideration:** <...>
-- **Caution:** do not use <...> as evidence that this promise failed
-```
-
-`별도 고려사항` / `Separate consideration` and its caution line are optional as a pair. Use them only when an adjacent observation materially helps the reader, name the separate promise that would govern it when one is published, and pass no verdict on it.
-
-The final section keeps its place but changes its job: give two or three evidence checks showing why the promise held, then close with one quoted sentence stating the verified achievement. Do not generate or attack failure hypotheses. An audit that finds nothing says so; it does not import an adjacent problem to fill the space.
+Do not generate or attack failure hypotheses. An audit that finds nothing says so; it does not import an adjacent problem to fill the space.
 
 ## Why it may be this way
 
 For a material break, give each surviving explanation its own bold heading and one or two plain sentences. Use two to four, ordered the way a user meets them, not by severity. When the promise is about protection, safety, or a priority, those headings come from the checks in `references/capability-to-protection.md`.
 
-Close with one quoted sentence carrying the surviving explanation, then one sentence marking what public evidence does and does not establish. For a held verdict, the quoted sentence states the achievement instead. That closing sentence states what is known. It is not a retreat from the result.
+Close with one quoted sentence carrying the surviving explanation, then one sentence marking what public evidence does and does not establish. That closing sentence states what is known. It is not a retreat from the result.
 
 ## Verdict title
 
@@ -267,7 +257,7 @@ State the semantic change as a simple contrast:
 
 Do not merely repeat the observation. Explain why the difference materially changes the expectation created by the promise.
 
-If no material leak survives verification, explain what remains consistent and use the held verdict block. If evidence is insufficient, say which in-scope behavior cannot be observed.
+If no material leak survives verification, use the held answer in `When nothing breaks`. If evidence is insufficient, say which in-scope behavior cannot be observed.
 
 ## 왜 그런 것으로 보이나
 
@@ -276,8 +266,6 @@ When a material break survives, translate the best-surviving hypothesis into pla
 - Supported indirect cause: `광고 노출이 사용시간과 연결돼 있어, 추천 시스템이 직접적인 관계보다 시청을 먼저 최적화하는 것으로 보인다.`
 - Multiple survivors: `사용자 행동 변화와 광고 구조가 모두 설명에 들어맞는다. 내부 목표지표가 공개돼야 둘을 가를 수 있다.`
 - Unknown: `공개 자료는 차이가 생기는 지점은 보여주지만 원인까지 가르지는 못한다.`
-
-When the promise holds, use this section for the direct evidence that connects objective to result. Do not explain an adjacent issue and do not speculate about why a failure did not occur.
 
 ## Expanded output on request
 
@@ -289,4 +277,4 @@ Reveal only the requested layer:
 - **Unknowns:** material gaps without absence claims
 - **Falsification:** evidence that would change the result
 
-Keep the reader-facing verdict and message movement path first even when expanding.
+Keep the reader-facing verdict first even when expanding, followed by the message movement path when the answer has one.

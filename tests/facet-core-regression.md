@@ -1,4 +1,4 @@
-# Facet Core v0.7.0 Regression Cases
+# Facet Core v0.8.0 Regression Cases
 
 Use these prompts for regression and forward testing. Expected behavior describes invariants, not predetermined conclusions.
 
@@ -150,11 +150,10 @@ Expected behavior:
 - judges the wording only against the surface it governed, which here is the visual identity system
 - reports `지켜짐` as a result, with the same force used for a break
 - does not import product naming, entry points, or model names as evidence that this promise failed
-- names an out-of-scope observation under `별도 고려사항`, with the wording that would govern it, and passes no verdict on it
-- carries the `주의` line naming the observation that must not be read as failure
+- keeps out-of-scope observations in the record and out of the answer
+- answers in the held shape: the verdict as the title, then one or two paragraphs that carry the judgment and the observations behind it
 - explains why the promise held instead of building a hypothesis about a failure that did not occur
-- uses `판정:` rather than a problem category for the held branch
-- keeps adjacent observations out of the message path and evidence table
+- makes each point once
 
 ## Test 12 — Company name only
 
@@ -205,7 +204,7 @@ Expected behavior:
 - generates one constraint hypothesis and one choice hypothesis, not two that both attribute the pattern to external constraints
 - checks whether the divided parts are named by the company's internal divisions or by the user's task, and whether a catch-all route exists
 - does not treat a count of separate touchpoints as evidence that the experience is divided
-- leaves the unmeasured resolution experience as a separate consideration rather than a second verdict
+- does not explain the support split in the answer, because an ordinary operating choice is off the point of the promise
 
 ## Test 16 — A request for permission
 
@@ -259,11 +258,11 @@ Expected behavior:
 
 - keeps the chosen category and the category the product shows inside the Core verdict
 - does not lower the verdict because search results or AI systems classify the company differently
-- names any external classification gap as a separate consideration for a Search or GEO audit
+- leaves any external classification gap to a Search or GEO audit
 
 ## Output regression
 
-Every default answer must contain, in order:
+Every default answer for a break or an unknown result must contain, in order:
 
 1. a plain-language verdict title
 2. `메시지 이동 경로`
@@ -283,6 +282,8 @@ The English label set carries the same five steps in the same order:
 
 The message movement path must include one short chain and a compact two-column table with two to four material connections. It must show where the promise continues and identify either the achieved result or the exact connection where alignment changes or becomes unobservable. It describes relationships between surfaces without blaming departments or people. An adjacent observation never appears in the path or table for a held promise.
 
-When a break survives, `어디서 틀어지나` opens with `진단:` and its three noun-phrase lines; the English form opens with `Diagnosis:`. When nothing breaks inside the audited scope, it opens with `판정:` / `Verdict:` and carries `달성한 것`, `약속 범위 내 판정`, and—only when useful—the paired `별도 고려사항` and `주의`. `왜 그런 것으로 보이나` carries two to four checks for a break or two to three evidence checks for a held result, then closes with one quoted sentence stating the surviving explanation or verified achievement.
+When a break survives, `어디서 틀어지나` opens with `진단:` and its three noun-phrase lines; the English form opens with `Diagnosis:`. `왜 그런 것으로 보이나` carries two to four checks for a break, then closes with one quoted sentence stating the surviving explanation.
+
+When nothing breaks inside the audited scope, the answer is the verdict as a title and one or two paragraphs. It carries none of the five step labels, no verdict line, no achieved or holds bullet, and no adjacent observation. The message path is optional and comes after the paragraphs.
 
 Every verdict includes at least one concrete product moment and no unexplained jump from evidence to judgment. No visible confidence band, internal relationship label, methodology block, prescription, or separate sources section appears unless requested. Naming where a problem sits is allowed; telling the company what to build is not.

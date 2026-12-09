@@ -31,33 +31,13 @@ These categories apply only after a material break survives. `Held within scope`
 
 An audit that must produce a break will invent one. The most common way to invent one is to judge wording against a surface it never addressed - a design brief against product naming, a launch claim against support, a market-specific promise against another market.
 
-Before naming any break, confirm that the surface you are judging is one the wording actually governs. If it is not, the promise held, and the problem you can see belongs to a different promise.
+Before naming any break, confirm that the surface you are judging is one the wording actually governs. If it is not, the problem you can see belongs to a different promise, and this one still has to be judged on its own evidence.
 
 ## When the promise held
 
-```markdown
-> **판정: 검증한 범위에서는 약속이 지켜졌다.**
+Say so in the title, with the same force used for a break. `지켜졌다` and `holds` are declarative. Do not soften a clean result into faint praise.
 
-- **달성한 것:** <what the wording set out to do, and what is now true>
-- **약속 범위 내 판정:** 지켜짐
-- **별도 고려사항:** <an observation outside the scope, named as a separate question>
-- **주의:** <that observation>을 이 약속의 실패 증거로 사용하지 않는다
-```
-
-```markdown
-> **Verdict: the promise holds inside the scope this wording governed.**
-
-- **Achieved:** <what the wording set out to do, and what is now true>
-- **Verdict within the promise's scope:** holds
-- **Separate consideration:** <an observation outside the scope, named as a separate question>
-- **Caution:** do not use <that observation> as evidence that this promise failed
-```
-
-The opening line changes word with the branch. A break is a `진단` / `Diagnosis`, because something has to be located and fixed. A promise that held is a `판정` / `Verdict`, because there is nothing to diagnose.
-
-Say what held with the same force used for a break. `지켜졌다` and `holds` are declarative. Do not soften a clean result into faint praise. If there is no adjacent observation worth surfacing, omit both `별도 고려사항` / `Separate consideration` and `주의` / `Caution`.
-
-The final section then shows two or three verification points that demonstrate why the verdict holds and closes with one quoted sentence stating what the company achieved. These are evidence checks, not causal hypotheses about a failure that did not occur.
+The answer under the title is one or two paragraphs that state the judgment and the observations that make it believable. Its shape is in `references/output-contract.md`, under `When nothing breaks`. These are evidence, not causal hypotheses about a failure that did not occur.
 
 ## Promises with two dimensions
 
@@ -65,14 +45,14 @@ Some wording claims a capability and an outcome in the same sentence. `Connect e
 
 - Judge by dimension only when the wording itself carries both. Do not manufacture a second dimension to hedge.
 - A verified capability is not a verified outcome, and an unmeasured outcome does not withdraw the capability.
-- When the outcome cannot be measured, that is a `별도 고려사항`, not a second verdict. One verdict per audit.
+- When the outcome cannot be measured, say so beside the claim it qualifies and keep one verdict. An unmeasured half that is essential to the promise changes the verdict instead.
 - Name the evidence that would settle the unmeasured half, so the reader knows what to go get.
 
-A verdict split across two dimensions reads as indecision. Give the verdict on the dimension the wording is mainly making a claim about, and put the other one below it.
+Give the verdict on the dimension the wording is mainly making a claim about, and name the dimension it does not cover in the verdict line itself.
 
 ## Adjacent promises
 
-A problem visible outside the audited scope is not this promise's problem. When one is visible:
+A problem visible outside the audited scope is not this promise's problem. A held answer keeps it in the record. In a break, when one is visible:
 
 - name the layer;
 - name the wording that governs it, if the company has published one;

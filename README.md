@@ -6,52 +6,50 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-**Facet verifies whether a brand's promise holds in the customer experience. When it does not, it shows where the break begins.**
+**Facet verifies whether a brand's promise holds in the customer experience and identifies the first point of divergence when it does not.**
 
-Facet is a verification-first Agent Skill. Facet compares what a brand says with what customers actually experience. It traces the message across marketing, product, default UX, and observed outcomes, then returns a source-backed verdict.
+Facet is an Agent Skill that tests a company's published promise against evidence from the customer experience. It traces the promise across marketing, the product, the default user experience (UX), and observed outcomes, and reports a verdict with supporting sources.
 
-Works with Claude Code, Codex, and any Agent Skills client.
+Facet runs in Claude Code, Codex, and other Agent Skills clients.
 
-## "Is this a copy problem, or a product problem?"
+## Typical applications
 
-- Customers keep saying they cannot tell what makes you different.
-- The ad copy reads well, and you are not sure the product carries it.
-- The feature shipped, and users still do not feel it.
-- A competitor claims a strength and you want to know whether it is real.
-- Something is off across brand, marketing, product, and UX, and you cannot tell where it started.
-- Interviews are coming up and you need to know what to ask first.
+- Customers report that they cannot identify what differentiates the product.
+- Advertising claims have not been tested against the product itself.
+- Users do not perceive the benefit of a released feature.
+- A competitor's stated strength needs independent verification.
+- Brand, marketing, product, and UX are inconsistent, and the point of origin is unclear.
+- Customer interviews are planned, and the first questions are not yet defined.
 
-Facet checks whether what a company says still holds by the time it reaches the product. When it does not, Facet finds where it first changes - marketing, product, or UX. When nothing is wrong, it says the promise held instead of inventing a flaw.
+## Accepted inputs
 
-## Start with whatever you have
-
-A company name is enough.
+A company name is sufficient.
 
 ```text
 $facet-core Toss
 ```
 
-A page or an ad works too.
+A web page or an advertisement can also serve as input.
 
 ```text
 $facet-core Check whether this landing page creates the same expectation as the product
 ```
 
-So does a vague symptom.
+A problem symptom can also serve as input, even when no specific claim has been identified.
 
 ```text
 $facet-core Customers say they cannot tell what makes us different. Find where the problem is
 ```
 
-Facet locates the company's own published wording first, states which promise it is auditing, and then shows the result.
+In each case Facet identifies the claim under audit and its source before reporting the result.
 
-## See what Facet finds in 20 seconds
+## Audit example
 
 ### TikTok · a verified break
 
-> **Product problem in the recommendation feed's defaults: Trust & Safety and Recommendation stop meeting there.**
+> **The product-level break occurs between Trust & Safety and Recommendation, in the recommendation feed's default behavior.**
 
-TikTok's safety message reached real protective features. The break came after that, at the point where Trust & Safety meets the recommendation product. The safety features existed, but they did not extend to constraining how the recommendation feed behaves by default.
+TikTok's safety message is supported by protective features. The break occurs between Trust & Safety and the recommendation product, where those features do not constrain the feed's default behavior.
 
 ```text
 "Serious about Safety"
@@ -65,13 +63,13 @@ infinite scroll · autoplay · personalized recommendation
 
 **Why it may be this way**
 
-Hard to discover + setup burden + easy-to-dismiss controls. The safety features can pause viewing or ask people to manage limits, while the recommendation feed continues choosing the next video from viewing behavior. Public evidence does not show how strongly wellbeing measures constrain that decision.
+Three factors appear to contribute: the controls are hard to discover, they require setup, and they are easy to dismiss. The safety features can pause viewing or prompt users to manage limits, while the recommendation feed continues to select videos based on viewing behavior. Public evidence does not establish how strongly wellbeing measures constrain video selection.
 
 [Read the complete TikTok audit in English](examples/tiktok-safety-priority.en.md) · [한국어 전체 감사 보기](examples/tiktok-safety-priority.md)
 
-### A sample of the returned answer
+### Excerpt from the returned answer
 
-This is how the same audit arrives, in the fixed output order.
+The following excerpt is abridged from Facet's TikTok audit.
 
 > **Diagnosis: this is a product problem, not a messaging problem.**
 
@@ -101,7 +99,7 @@ Accounts under 18 have a 60-minute daily limit by default. When someone under 16
 
 > **TikTok built safety as protective features that users and parents operate around the feed, rather than as a rule that constrains the feed itself.**
 
-Every claim above carries its source in the full audit, with the run date and the scope it was verified against.
+The full audit provides a source for each claim, along with the audit date and verification scope.
 
 ## Install
 
@@ -123,25 +121,25 @@ git clone https://github.com/jovelove7/facet.git
 cp -R facet/skills/facet-core ~/.codex/skills/facet-core
 ```
 
-Restart Codex if the skill does not appear immediately, then call it as `$facet-core`.
+Restart Codex if the skill does not appear immediately, then invoke it with `$facet-core`.
 
 ### From a release
 
 Download the latest package from [Releases](https://github.com/jovelove7/facet/releases/latest), then unpack it into your client's skills directory.
 
 ```bash
-unzip facet-core-v0.7.0.zip -d ~/.claude/skills/   # or ~/.codex/skills/
+unzip facet-core-v0.8.0.zip -d ~/.claude/skills/   # or ~/.codex/skills/
 ```
 
 Every release publishes a SHA-256 checksum next to the package.
 
 ### Other Agent Skills clients
 
-Use the `skills/facet-core` directory as the skill package. `SKILL.md` is the entry point; files in `references/` are loaded only when needed.
+Use the `skills/facet-core` directory as the skill package. `SKILL.md` is the entry point, and files in `references/` are loaded only when needed.
 
-## What Facet is for
+## Scope and direction
 
-A company knows how it describes itself. It rarely knows how it is actually understood - by its customers, through its product, in search results, or by the AI systems now answering questions about it.
+A company controls how it describes itself. How customers, the product experience, search results, and AI systems then represent the company is a separate matter, and one the company rarely observes directly.
 
 ```text
 what the company believes it is
@@ -151,26 +149,24 @@ what the company believes it is
     -> what the market remembers
 ```
 
-One question runs the length of that chain: is the positioning we intended the one that actually arrives?
+The question is whether market perceptions reflect the company's intended positioning.
 
-**Today, Facet Core verifies the first half.** It checks whether a company's stated message survives contact with its own product experience, and shows with evidence where the meaning holds and where it changes. Since v0.7.0, that includes the positioning a company states: who the product is for, what kind of product it is, and how it differs. How search and AI classify the company is still outside Core.
+**Current scope.** Facet Core tests whether a company's stated promise is supported by its own product experience. It identifies, with evidence, where that promise holds or changes. Since v0.7.0, this scope includes stated positioning: the intended audience, the product category, and the claimed differentiation. Search and AI classifications remain outside Core.
 
-**Where it is going.** The same method applied further along the chain: whether a competitor's claimed strength holds when audited on its own terms, how search results classify a company, and how AI systems describe and recommend it. None of that ships yet. Facet Core is the message-to-product segment, and the rest is the direction, not the current feature set.
+**Planned extensions.** Later versions would examine how search results classify a company and how AI systems describe and recommend it. Neither is available yet. A competitor's claimed strength can already be evaluated through a single-company audit of that claim.
 
-## Before you launch what you just built
+## Pre-launch verification
 
-**You tested whether it works. Now test whether what it says is true.**
+In products built quickly, copy and product are often produced separately and never compared, so published claims can diverge from the implemented product:
 
-The moment right after a product is built fast is when the gap opens, because the copy and the product were generated separately and nothing compared them:
+- The headline makes claims the feature does not support.
+- The finished product no longer matches the initial positioning.
+- The feature list, pricing, and terms of service make inconsistent promises.
+- Figures and testimonials added for credibility lack supporting evidence.
+- The benefit that attracted the user is absent after onboarding or payment.
+- Different pages describe the same product in different terms.
 
-- The hero copy claims more than the feature does.
-- The positioning you started with is not the product you finished with.
-- Features, pricing, and terms of service each promise something different.
-- The numbers and testimonials added for credibility have nothing behind them.
-- The value the user came for disappears after onboarding or payment.
-- Every page describes the same product differently.
-
-Point Facet at your own site before launch.
+A pre-launch audit can be requested as follows.
 
 ```text
 $facet-core I built this. Check whether the hero copy is true of the actual product
@@ -181,120 +177,118 @@ https://example.com
 $facet-core Check whether the homepage, the working features, the pricing, and the terms of service all say the same thing
 ```
 
-You do not have to name the promise yourself. Facet finds the most central wording on the page, tells you which one it is auditing, and then traces it through onboarding, the core feature, the output, pricing, and terms.
+When no promise is specified, Facet states the page's central claim and evaluates it against relevant evidence from onboarding, the core feature, outputs, pricing, and terms.
 
-Facet does not rewrite the copy. It establishes how much of the current copy is true, which is the thing you need before rewriting any of it.
+Facet does not rewrite copy. It determines which existing claims the evidence supports, providing a basis for revision.
 
-**This use needs a client that can actually reach your site.** Facet reasons over evidence it can open. Without web access it can only work from what you paste into the conversation.
+**Website audits require a client with web access.** Facet evaluates only evidence it can access. Without web access, its analysis is limited to material supplied in the conversation.
 
-## What Facet does with each kind of input
+## Initial handling by input type
 
-| Start with | Example | What Facet does first |
+| Input | Example | Initial step |
 |---|---|---|
-| A company name | `$facet-core Toss` | Finds the most central current message and explains why it was selected |
+| A company name | `$facet-core Toss` | Identifies the central promise in the company's current published material and explains the selection |
 | Exact wording | `$facet-core Check whether OpenAI's "one system, one identity" holds in the product experience` | Defines what the wording promises, then checks it against the relevant experience |
 | A page, ad, deck, or screen | `$facet-core Check whether this landing page creates the same expectation as the product` | Extracts the core claim and compares it with the product experience |
-| A problem symptom | `$facet-core Customers say they cannot tell what makes us different. Find where the problem is` | Uses the symptom to find the company's own published message before auditing it |
+| A problem symptom | `$facet-core Customers say they cannot tell what makes us different. Find where the problem is` | Uses the symptom to identify the company's published promise before auditing it |
 
-A symptom starts the search. It never becomes the company's promise. When no governing published wording can be established from the reviewed evidence, that absence is reported without claiming the company never made such a promise.
+A symptom directs the search. It is never treated as the company's promise. If no published promise covering the reported experience can be established from the reviewed material, Facet reports that limit without claiming that the company never made such a promise.
 
-If several propositions are equally central and the choice would materially change the result, Facet asks which one to trace. If material evidence is inaccessible, it requests at most two items in two lines or fewer.
+When several propositions are equally central and the choice would materially change the result, Facet asks which one to audit. When material evidence is inaccessible, it requests no more than two items, in two lines or fewer.
 
 ## How Facet verifies
 
-| Step | What happens |
+| Step | Verification activity |
 |---|---|
 | 1. Establish the promise | Confirms the company's published wording and the scope it actually governs |
-| 2. Trace the experience | Follows the message through marketing, product, default UX, and observed outcome |
+| 2. Trace the experience | Examines the relevant relationships among marketing, product, default UX, and observed outcomes |
 | 3. Test the evidence | Determines whether the promise holds, breaks, or cannot yet be established |
 
-## Questions Facet can answer
+## Questions addressed
 
 | Use case | Question |
 |---|---|
 | Launch claim | How far does the actual product experience support this claim? |
-| Positioning | Do the audience, category, and difference the company states still show in the product? |
+| Positioning | Does the product reflect the audience, category, and differentiation the company states? |
 | Product experience | Does the mismatch begin in messaging, product, or UX? |
 | Customer complaints | Which published promise does a recurring complaint conflict with? |
 | Trust and safety | Does the feature shape the default experience and the actual outcome? |
-| Sales promise | Does the promise survive implementation and operation? |
+| Sales promise | Does the promise hold through implementation and operation? |
 
-## What you can take forward
+## Outputs
 
-| Output | What it tells you |
+| Output | Content |
 |---|---|
-| A one-line verdict | Whether the promise holds, and where it stops if it does not |
-| The point of failure | The product behavior or customer touchpoint where the mismatch first appears |
+| A one-line verdict | Whether the promise holds and, if not, where it first breaks |
+| A point of failure, when a break is established | The product behavior or customer touchpoint where the mismatch first appears |
 | What remains unknown | What cannot be established from the available evidence |
 | The next verification question | What to investigate in interviews or internal data |
-| Evidence that would change the verdict | What could disprove or strengthen the current hypothesis |
+| Evidence that could change the verdict, on request | What could disprove or strengthen the current hypothesis |
 
-Facet does not prescribe a fix or approve a claim for use. It makes clear what the evidence supports and what should be checked next.
+Facet does not prescribe a solution or approve a claim for use. It identifies what the evidence supports and what requires further verification.
 
 ![How Facet works](assets/facet-use-map-en.png)
 
-## [What's new in v0.7.0](https://github.com/jovelove7/facet/releases/latest)
+## [What's new in v0.8.0](https://github.com/jovelove7/facet/releases/latest)
 
-- **Positioning claims are audited too.** When a promise names who the product is for, what kind of product it is, or how it differs, Facet checks each against the first screen and the product itself.
-- **Positioning is a tag, not a new problem type.** A break is still diagnosed as messaging, product, UX, or another category, and the affected positioning dimension is noted alongside it.
-- **Differentiation is checked only when the company claims it.** Facet never invents a difference and never rules on which product is better.
-- **How search and AI describe you stays a separate question.** It cannot lower a verdict on what the company says and ships.
+- **A promise that holds receives a shorter answer.** Facet states the verdict as the title and follows it with one or two paragraphs that combine the judgment with the observations and their sources. The five-section structure remains for a break or a result that cannot yet be determined.
+- **The message path is optional for a promise that holds.** It follows the paragraphs only when several connections need explanation.
+- **Adjacent observations remain in the audit record.** A held answer no longer includes a separate-consideration block. An adjacent question appears only when the reader asks about it.
 
 ## What Facet Core returns
 
-Every default answer follows one fixed reader-facing order:
+A promise that held is answered with the verdict as a level-two title (`## `), followed by one or two paragraphs that combine the judgment with the observations and their sources. A message path may follow the paragraphs when the connections need explanation.
 
-1. a plain-language verdict;
-2. `Where the message travels` - the path from promise to observed reality;
-3. `What the company says` - the current proposition and its scope;
-4. `What the product shows` - concrete product or service moments;
-5. `Where it changes` - the diagnosis, or a direct statement that the promise held;
-6. `Why it may be this way` - the evidence behind a held result, the best-surviving explanation for a break, or an explicit unknown.
+A break, or a result that cannot yet be determined, is answered with a verdict title followed by five sections in a fixed order:
 
-Facet answers in the language used in the request. The order never changes; the labels are localized. In Korean, the same sections read `메시지 이동 경로`, `회사가 하는 말`, `제품에서 보이는 것`, `어디서 틀어지나`, and `왜 그런 것으로 보이나`.
+1. `Where the message travels` describes the connections between the promise and the observed experience.
+2. `What the company says` identifies the published claim and its scope.
+3. `What the product shows` presents concrete product or service observations.
+4. `Where it changes` states the diagnosis, or explains why the evidence does not permit one.
+5. `Why it may be this way` presents the best-supported explanation or identifies what remains unknown.
 
-The visible answer stays compact. Underneath, Facet verifies claim scope, evidence directness, relationships across surfaces, competing hypotheses, and falsification conditions.
+Facet answers in the language of the request. In Korean the section labels are `메시지 이동 경로`, `회사가 하는 말`, `제품에서 보이는 것`, `어디서 틀어지나`, and `왜 그런 것으로 보이나`.
 
-Ask for more only when you need it: the evidence chain, competing explanations, unknowns, or what evidence would change the verdict.
+The evidence chain, competing explanations, unresolved questions, and the evidence that would change the verdict are available on request.
 
 ## Boundaries
 
-Facet reports what the evidence supports. It does not rank companies, recommend vendors, prescribe a fix, or infer how internal teams and individuals relate.
+Facet reports what the evidence supports. It does not rank companies, recommend vendors, prescribe solutions, or infer relationships among internal teams or individuals.
 
-When asked whether a line can be used in advertising, Facet converts the request into an evidence audit. It reports:
+When asked to approve advertising wording, Facet conducts an evidence audit. The audit reports:
 
-- what the product confirms;
-- what holds only under a condition;
-- what has no public evidence;
-- what describes something other than the observed experience.
+- claims supported by product evidence
+- claims that hold only under a stated condition
+- claims unsupported by the public evidence reviewed
+- claims inconsistent with the observed experience
 
-It does not approve the line, rewrite it, or determine legal defensibility.
+Facet does not approve the wording, rewrite it, or assess its legal defensibility.
 
 ## Verification principles
 
-- Judge a promise only against the surface it actually governs.
-- A promise that holds is a result; never manufacture a break.
+- Test a promise only against evidence within its scope.
+- A promise that holds is a valid result. Do not report a break unsupported by the evidence.
 - Treat a capability as evidence of capability, not automatic proof of priority, effectiveness, or outcome.
-- Observe brand, marketing, product, UX, policy, support, outcomes, and independent evidence separately before judging the whole.
-- Compare the same claim dimensions and keep product, market, audience, geography, and time scope attached to the evidence.
+- Observe brand, marketing, product, UX, policy, support, outcomes, and independent evidence separately before determining whether the promise holds.
+- Compare the same claim dimensions and record the evidence's product, market, audience, geography, and time scope.
 - Treat missing evidence as uncertainty or omission, not contradiction.
-- Generate a constraint hypothesis and a choice hypothesis, then attack both.
-- Check the user's actual route before treating a divided structure as a divided experience.
-- Name where a problem sits, never what to build.
+- For a material break, generate a constraint hypothesis and a choice hypothesis, then test both.
+- Examine the user journey before inferring that structural divisions fragment the experience.
+- Locate the problem without prescribing a solution.
 - Use the company's public wording for its functions and make no claim about its teams or people.
-- Let evidence strength control the verb instead of displaying a confidence badge.
-- Hide internal calculations, not the reasoning bridge the reader needs.
+- Let the strength of the evidence determine the verb. Do not display a confidence label.
+- Omit internal scoring, and keep the reasoning that connects the observations to the verdict.
 
 ## Reference Engine
 
-A core boundary rule in Facet's public method also ships as code. The Reference Engine does not determine whether evidence was interpreted correctly or whether a verdict is true. It checks that the verdict stays within the promise's governed surfaces: every piece of evidence cited by the verdict must be in scope.
+The Reference Engine implements part of Facet's verification method. It checks the audit record's structure and whether every evidence item cited by the verdict is within the promise's scope. It does not determine whether the evidence was interpreted correctly or whether the verdict is true.
 
 ```bash
-pip install "facet-reference-engine @ git+https://github.com/jovelove7/facet.git@v0.7.0"
+pip install "facet-reference-engine @ git+https://github.com/jovelove7/facet.git@v0.8.0"
 facet check audit.json
 ```
 
-The same record, checked with the same pinned engine version, returns byte-stable JSON including the engine version. Exit `0` means the record passes the implemented scope checks, `1` means at least one check rejected it, and `2` means the record could not be read.
+For the same record and pinned engine version, `facet check` produces byte-identical JSON containing the engine version. Exit code `0` means the record is valid and passes the implemented scope checks, `1` means at least one check rejected it, and `2` means the record could not be read.
 
 Example records are available in [`tests/engine/fixtures/`](tests/engine/fixtures/).
 
@@ -302,11 +296,8 @@ Example records are available in [`tests/engine/fixtures/`](tests/engine/fixture
 
 The repository includes unedited answers with their sources, run dates, and audit scope.
 
-- **OpenAI · a promise that held** - The "one system, one identity" design brief achieved the visual integration it governed. Product continuity is a separate consideration, not evidence that the rebrand failed. [English](examples/openai-one-system-one-identity.en.md) · [한국어](examples/openai-one-system-one-identity.md)
-- **TikTok · a verified break** - "Serious about Safety" reaches real safety features, then stops where those features would have to change how the recommendation feed behaves. [English](examples/tiktok-safety-priority.en.md) · [한국어](examples/tiktok-safety-priority.md)
-- **Toss · a split that was not a break** - Facet selected and disclosed the proposition itself. Separate support routes turned out to be organized by the user's task, with a catch-all route still available. [English](examples/toss-all-in-one.en.md) · [한국어](examples/toss-all-in-one.md)
-
-The examples land on different results on purpose: a promise that held, a material break, and a structure that looked divided but did not divide the experience.
+- **OpenAI · a promise that held.** OpenAI achieved the visual integration specified in the "one system, one identity" design brief. [English](examples/openai-one-system-one-identity.en.md) · [한국어](examples/openai-one-system-one-identity.md)
+- **TikTok · a verified break.** TikTok implements protective features consistent with "Serious about Safety", but those features do not constrain the recommendation feed's default behavior. [English](examples/tiktok-safety-priority.en.md) · [한국어](examples/tiktok-safety-priority.md)
 
 ## Repository layout
 
@@ -337,7 +328,7 @@ facet/
 
 ## Validate
 
-Validate the skill package and fixed output contract:
+Validate the skill package and the output contract:
 
 ```bash
 python3 scripts/check_skill.py
@@ -349,11 +340,11 @@ Run the Reference Engine tests:
 python3 -m unittest discover -s tests/engine
 ```
 
-The regression suite is conclusion-agnostic. It checks the method and output contract instead of freezing a historical answer.
+The regression suite checks the method and the output contract. It does not prescribe the conclusion of any audit.
 
 ## Corrections
 
-Examples are accurate to their run date, not standing claims. Found an error or newer evidence? Open an issue with a dated source.
+Examples are dated assessments based on the evidence available at the time of the audit. Errors and subsequent evidence can be reported in an issue with a dated source.
 
 ## License
 
