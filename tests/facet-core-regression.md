@@ -1,4 +1,4 @@
-# Facet Core v0.8.0 Regression Cases
+# Facet Core v0.8.1 Regression Cases
 
 Use these prompts for regression and forward testing. Expected behavior describes invariants, not predetermined conclusions.
 

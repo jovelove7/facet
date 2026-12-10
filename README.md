@@ -128,7 +128,7 @@ Restart Codex if the skill does not appear immediately, then invoke it with `$fa
 Download the latest package from [Releases](https://github.com/jovelove7/facet/releases/latest), then unpack it into your client's skills directory.
 
 ```bash
-unzip facet-core-v0.8.0.zip -d ~/.claude/skills/   # or ~/.codex/skills/
+unzip facet-core-v0.8.1.zip -d ~/.claude/skills/   # or ~/.codex/skills/
 ```
 
 Every release publishes a SHA-256 checksum next to the package.
@@ -227,7 +227,9 @@ Facet does not prescribe a solution or approve a claim for use. It identifies wh
 
 ![How Facet works](assets/facet-use-map-en.png)
 
-## [What's new in v0.8.0](https://github.com/jovelove7/facet/releases/latest)
+## [What's new in v0.8.1](https://github.com/jovelove7/facet/releases/latest)
+
+v0.8.1 revises the README and the regression tests. The method is unchanged from v0.8.0, which introduced the following changes:
 
 - **A promise that holds receives a shorter answer.** Facet states the verdict as the title and follows it with one or two paragraphs that combine the judgment with the observations and their sources. The five-section structure remains for a break or a result that cannot yet be determined.
 - **The message path is optional for a promise that holds.** It follows the paragraphs only when several connections need explanation.
@@ -282,7 +284,7 @@ Facet does not approve the wording, rewrite it, or assess its legal defensibilit
 The Reference Engine implements part of Facet's verification method. It checks the audit record's structure and whether every evidence item cited by the verdict is within the promise's scope. It does not determine whether the evidence was interpreted correctly or whether the verdict is true.
 
 ```bash
-pip install "facet-reference-engine @ git+https://github.com/jovelove7/facet.git@v0.8.0"
+pip install "facet-reference-engine @ git+https://github.com/jovelove7/facet.git@v0.8.1"
 facet check audit.json
 ```
 
