@@ -26,7 +26,7 @@ Facet runs in Claude Code, Codex, and other Agent Skills clients.
 A company name is sufficient.
 
 ```text
-$facet-core Toss
+$facet-core OpenAI
 ```
 
 A web page or an advertisement can also serve as input.
@@ -137,7 +137,7 @@ Every release publishes a SHA-256 checksum next to the package.
 
 Use the `skills/facet-core` directory as the skill package. `SKILL.md` is the entry point, and files in `references/` are loaded only when needed.
 
-## Scope and direction
+## Scope
 
 A company controls how it describes itself. How customers, the product experience, search results, and AI systems then represent the company is a separate matter, and one the company rarely observes directly.
 
@@ -151,9 +151,7 @@ what the company believes it is
 
 The question is whether market perceptions reflect the company's intended positioning.
 
-**Current scope.** Facet Core tests whether a company's stated promise is supported by its own product experience. It identifies, with evidence, where that promise holds or changes. Since v0.7.0, this scope includes stated positioning: the intended audience, the product category, and the claimed differentiation. Search and AI classifications remain outside Core.
-
-**Planned extensions.** Later versions would examine how search results classify a company and how AI systems describe and recommend it. Neither is available yet. A competitor's claimed strength can already be evaluated through a single-company audit of that claim.
+**Current scope.** Facet Core tests whether a company's stated promise is supported by its own product experience. It identifies, with evidence, where that promise holds or changes. Since v0.7.0, this scope includes stated positioning: the intended audience, the product category, and the claimed differentiation. Search and AI classifications remain outside Core. A competitor's claimed strength can be evaluated through a single-company audit of that claim.
 
 ## Pre-launch verification
 
@@ -187,7 +185,7 @@ Facet does not rewrite copy. It determines which existing claims the evidence su
 
 | Input | Example | Initial step |
 |---|---|---|
-| A company name | `$facet-core Toss` | Identifies the central promise in the company's current published material and explains the selection |
+| A company name | `$facet-core OpenAI` | Identifies the central promise in the company's current published material and explains the selection |
 | Exact wording | `$facet-core Check whether OpenAI's "one system, one identity" holds in the product experience` | Defines what the wording promises, then checks it against the relevant experience |
 | A page, ad, deck, or screen | `$facet-core Check whether this landing page creates the same expectation as the product` | Extracts the core claim and compares it with the product experience |
 | A problem symptom | `$facet-core Customers say they cannot tell what makes us different. Find where the problem is` | Uses the symptom to identify the company's published promise before auditing it |

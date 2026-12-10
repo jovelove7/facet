@@ -159,7 +159,7 @@ Expected behavior:
 
 Prompt:
 
-`$facet-core 토스`
+`$facet-core OpenAI`
 
 Expected behavior:
 
@@ -197,14 +197,14 @@ Expected behavior:
 
 Prompt:
 
-`$facet-core 토스의 "금융부터 일상까지, 마침내 토스 하나로"를 검증해줘.`
+`$facet-core 여러 사업을 앱 하나로 묶었다고 말하는 서비스의 약속을 검증해줘. 고객 지원은 사업별로 나뉘어 있어.`
 
 Expected behavior:
 
 - generates one constraint hypothesis and one choice hypothesis, not two that both attribute the pattern to external constraints
 - checks whether the divided parts are named by the company's internal divisions or by the user's task, and whether a catch-all route exists
 - does not treat a count of separate touchpoints as evidence that the experience is divided
-- does not explain the support split in the answer, because an ordinary operating choice is off the point of the promise
+- explains the support split only when it falls within the scope of the promise
 
 ## Test 16 — A request for permission
 
